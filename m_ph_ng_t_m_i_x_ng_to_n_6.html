@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khám phá Tâm đối xứng - Toán lớp 6</title>
+  <style>
+    /* =========================================
+       BIẾN MÀU SẮC & THIẾT LẬP CHUNG
+       ========================================= */
+    :root {
+      --bg-page: #f0f7ff;
+      --bg-card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --warn-border: #fcd34d;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f8fafc 50%, #eef2ff 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 32px;
+    }
+
+    /* =========================================
+       HEADER & THANH CHUYỂN TAB
+       ========================================= */
+    header {
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 14px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    /* =========================================
+       KHUNG CHÍNH
+       ========================================= */
+    .container {
+      max-width: 1280px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================
+       TAB 1: THÍ NGHIỆM XOAY HÌNH
+       ========================================= */
+    .explore-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    /* Cột chọn hình */
+    .shape-group {
+      margin-bottom: 16px;
+    }
+
+    .shape-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .group-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .group-badge {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .shape-btn {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .shape-btn:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .shape-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.18);
+    }
+
+    .shape-mini-svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Sân khấu mô phỏng */
+    .stage-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stage-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .toggles-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-chip input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .toggle-chip.checked {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary-hover);
+    }
+
+    .btn-reset-pin {
+      border: 2px solid #fca5a5;
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-reset-pin.visible {
+      display: inline-flex;
+    }
+
+    .btn-reset-pin:hover {
+      background: #fee2e2;
+    }
+
+    .svg-stage-box {
+      position: relative;
+      background: #fbfdff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 5 / 3.4;
+      max-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .svg-stage-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .drag-hint-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(254, 243, 199, 0.95);
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      display: none;
+    }
+
+    .drag-hint-badge.visible {
+      display: block;
+    }
+
+    .angle-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .angle-badge.at-180 {
+      background: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Thanh trượt & Nút điều khiển */
+    .controls-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slider-wrap {
+      position: relative;
+      padding-top: 4px;
+      padding-bottom: 18px;
+    }
+
+    .angle-slider {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .angle-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+      cursor: grab;
+    }
+
+    .angle-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+      cursor: grab;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 6px;
+      position: relative;
+    }
+
+    .tick-180 {
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+      flex: 1 1 220px;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2px solid #cbd5e1;
+      flex: 0 1 auto;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    /* Hộp kết luận trực quan */
+    .result-box {
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      transition: all 0.25s ease;
+    }
+
+    .result-box.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #14532d;
+    }
+
+    .result-box.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #7f1d1d;
+    }
+
+    .result-box.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: #78350f;
+    }
+
+    .result-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .result-desc {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Thẻ ghi nhớ nhanh */
+    .memory-card {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #eff6ff, #fef9c3);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .memory-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .memory-text strong {
+      color: #1e3a8a;
+      font-size: 1.02rem;
+    }
+
+    .memory-text p {
+      color: #1e293b;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       TAB 2: THỬ THÁCH ĐOÁN NHANH
+       ========================================= */
+    .quiz-container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-progress-text {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary-hover);
+    }
+
+    .quiz-score-pill {
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .quiz-question {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .btn-choice {
+      padding: 16px 14px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-yes {
+      background: #ecfdf5;
+      border-color: #34d399;
+      color: #065f46;
+    }
+
+    .btn-yes:hover:not(:disabled) {
+      background: #10b981;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-no {
+      background: #fef2f2;
+      border-color: #f87171;
+      color: #991b1b;
+    }
+
+    .btn-no:hover:not(:disabled) {
+      background: #ef4444;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-choice:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-feedback.visible {
+      display: flex;
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 30px 20px;
+      display: none;
+    }
+
+    .quiz-summary.visible {
+      display: block;
+    }
+
+    .summary-emoji {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+
+    .summary-score {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .summary-msg {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    /* Hiệu ứng pháo giấy / sao lấp lánh nhẹ */
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: popSparkle 0.9s ease-out forwards;
+    }
+
+    @keyframes popSparkle {
+      0% {
+        transform: translate(0, 0) scale(0.4);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================
+       RESPONSIVE CHO ĐIỆN THOẠI & TABLET
+       ========================================= */
+    @media (max-width: 920px) {
+      .explore-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .shape-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shape-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quiz-choices {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn {
+        padding: 9px 12px;
+        font-size: 0.9rem;
+      }
+
+      .svg-stage-box {
+        aspect-ratio: 4 / 3.4;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐẦU TRANG & CHUYỂN TAB -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">O</div>
+        <div>
+          <h1>Khám phá Tâm đối xứng</h1>
+          <p>Mô phỏng trực quan Toán lớp 6 (GDPT 2018)</p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" id="tabBtnExplore" onclick="switchTab('explore')">
+          🔄 Thí nghiệm Xoay hình
+        </button>
+        <button class="tab-btn" id="tabBtnQuiz" onclick="switchTab('quiz')">
+          🎯 Thử thách Đoán nhanh
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================
+         TAB 1: THÍ NGHIỆM XOAY HÌNH
+         ========================================= -->
+    <section id="panelExplore" class="tab-panel active">
+      <div class="explore-layout">
+        <!-- Cột chọn hình -->
+        <aside class="card" aria-label="Danh sách hình mẫu">
+          <div class="shape-group">
+            <div class="group-title">
+              <span class="group-badge" style="background:#16a34a;"></span>
+              Hình học (Có tâm đối xứng)
+            </div>
+            <div class="shape-grid" id="groupSymmetric"></div>
+          </div>
+
+          <div class="shape-group">
+            <div class="group-title">
+              <span class="group-badge" style="background:#ea580c;"></span>
+              Hình dễ nhầm (Không có)
+            </div>
+            <div class="shape-grid" id="groupAsymmetric"></div>
+          </div>
+
+          <div class="shape-group">
+            <div class="group-title">
+              <span class="group-badge" style="background:#2563eb;"></span>
+              Chữ cái &amp; Đời sống
+            </div>
+            <div class="shape-grid" id="groupLetters"></div>
+          </div>
+        </aside>
+
+        <!-- Khu vực sân khấu mô phỏng -->
+        <div class="stage-wrapper">
+          <div class="card">
+            <div class="stage-header">
+              <div class="stage-title" id="currentShapeName">Hình vuông</div>
+              <div class="toggles-bar">
+                <label class="toggle-chip" id="chipGuides">
+                  <input type="checkbox" id="toggleGuides" checked />
+                  Đường chéo / gợi ý
+                </label>
+                <label class="toggle-chip" id="chipPointA">
+                  <input type="checkbox" id="togglePointA" />
+                  Điểm đánh dấu A
+                </label>
+                <label class="toggle-chip" id="chipDragPin">
+                  <input type="checkbox" id="toggleDragPin" />
+                  Kéo đinh O
+                </label>
+                <button class="btn-reset-pin" id="btnResetPin" onclick="resetPinToCenter()">
+                  📌 Đưa O về đúng tâm
+                </button>
+              </div>
+            </div>
+
+            <!-- Sân khấu SVG -->
+            <div class="svg-stage-box" id="exploreStageBox" style="margin-top: 12px;">
+              <div class="drag-hint-badge" id="dragHintBadge">👆 Hãy nắm chiếc đinh đỏ O và kéo đi chỗ khác!</div>
+              <div class="angle-badge" id="angleBadge">0°</div>
+              <div class="confetti-layer" id="confettiLayer"></div>
+
+              <svg id="exploreSvg" viewBox="-200 -150 400 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Lưới tọa độ mờ nhẹ -->
+                  <pattern id="gridPattern" width="25" height="25" patternUnits="userSpaceOnUse">
+                    <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="1" />
+                  </pattern>
+                </defs>
+
+                <!-- Nền lưới -->
+                <rect x="-200" y="-150" width="400" height="300" fill="url(#gridPattern)" />
+                <!-- Trục tọa độ rất mờ -->
+                <line x1="-200" y1="0" x2="200" y2="0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+                <line x1="0" y1="-150" x2="0" y2="150" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+
+                <!-- 1. Lớp Hình gốc cố định (nét đứt) -->
+                <g id="layerBase"></g>
+
+                <!-- 2. Lớp Đường chéo / gợi ý -->
+                <g id="layerGuides"></g>
+
+                <!-- 3. Lớp Hình xoay (bán trong suốt) -->
+                <g id="layerRotating"></g>
+
+                <!-- 4. Lớp Cung góc quay quanh O -->
+                <g id="layerAngleArc"></g>
+
+                <!-- 5. Lớp Điểm đánh dấu A & A' -->
+                <g id="layerPointA"></g>
+
+                <!-- 6. Lớp Đinh ghim đỏ O -->
+                <g id="layerPinO" style="cursor: default;"></g>
+              </svg>
+            </div>
+
+            <!-- Bảng điều khiển xoay -->
+            <div class="controls-box" style="margin-top: 14px;">
+              <div class="slider-wrap">
+                <input type="range" id="angleSlider" class="angle-slider" min="0" max="360" value="0" step="1" />
+                <div class="slider-ticks">
+                  <span>0°</span>
+                  <span>90°</span>
+                  <span class="tick-180">180° (Nửa vòng)</span>
+                  <span>270°</span>
+                  <span>360°</span>
+                </div>
+              </div>
+
+              <div class="action-buttons">
+                <button class="btn btn-primary" onclick="animateToAngle(180)">
+                  🔄 Xoay nửa vòng (180°)
+                </button>
+                <button class="btn btn-secondary" onclick="animateToAngle(360)">
+                  ↻ Xoay đủ 1 vòng (360°)
+                </button>
+                <button class="btn btn-secondary" onclick="resetRotation()">
+                  ↺ Đặt lại (0°)
+                </button>
+              </div>
+            </div>
+
+            <!-- Hộp kết luận trực quan -->
+            <div class="result-box" id="resultBox" style="margin-top: 14px;">
+              <div class="result-title" id="resultTitle">💡 Hướng dẫn thí nghiệm</div>
+              <div class="result-desc" id="resultDesc">
+                Hãy kéo thanh trượt hoặc bấm nút <strong>"Xoay nửa vòng (180°)"</strong> để kiểm tra xem hình có chồng khít lên khung nét đứt không nhé!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thẻ ghi nhớ kiến thức -->
+      <div class="memory-card">
+        <div class="memory-icon">📌</div>
+        <div class="memory-text">
+          <strong>Ghi nhớ nhanh (Toán 6):</strong>
+          <p>Ghim đinh tại O → Xoay nửa vòng (180°) → Chồng khít hoàn toàn lên hình ban đầu = Hình CÓ tâm đối xứng O.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         TAB 2: THỬ THÁCH ĐOÁN NHANH
+         ========================================= -->
+    <section id="panelQuiz" class="tab-panel">
+      <div class="quiz-container card">
+        <div id="quizActiveView">
+          <div class="quiz-top">
+            <div class="quiz-progress-text" id="quizProgressText">Câu 1 / 10</div>
+            <div class="quiz-score-pill" id="quizScorePill">⭐ Điểm: 0</div>
+          </div>
+
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="quizProgressBar"></div>
+          </div>
+
+          <div class="quiz-question" id="quizQuestionTitle">
+            Hình này có tâm đối xứng không?
+          </div>
+
+          <!-- Sân khấu SVG cho Quiz -->
+          <div class="svg-stage-box" id="quizStageBox">
+            <div class="angle-badge" id="quizAngleBadge">0°</div>
+            <svg id="quizSvg" viewBox="-200 -150 400 300" xmlns="http://www.w3.org/2000/svg">
+              <rect x="-200" y="-150" width="400" height="300" fill="url(#gridPattern)" />
+              <g id="quizBase"></g>
+              <g id="quizRotating"></g>
+              <g id="quizPinO"></g>
+            </svg>
+          </div>
+
+          <!-- 2 nút chọn lớn -->
+          <div class="quiz-choices">
+            <button class="btn-choice btn-yes" id="btnQuizYes" onclick="submitQuizAnswer(true)">
+              ✅ Có tâm đối xứng
+            </button>
+            <button class="btn-choice btn-no" id="btnQuizNo" onclick="submitQuizAnswer(false)">
+              ❌ Không có tâm đối xứng
+            </button>
+          </div>
+
+          <!-- Phản hồi sau khi xoay kiểm chứng -->
+          <div class="quiz-feedback" id="quizFeedback">
+            <div>
+              <div class="result-title" id="quizFeedbackTitle"></div>
+              <div class="result-desc" id="quizFeedbackDesc"></div>
+            </div>
+            <button class="btn btn-primary" style="flex: 0 0 auto;" id="btnQuizNext" onclick="nextQuizQuestion()">
+              Câu tiếp theo ➔
+            </button>
+          </div>
+        </div>
+
+        <!-- Màn hình tổng kết -->
+        <div class="quiz-summary" id="quizSummaryView">
+          <div class="summary-emoji" id="summaryEmoji">🏆</div>
+          <div class="summary-score" id="summaryScore">8 / 10</div>
+          <div class="summary-msg" id="summaryMsg">Xuất sắc! Em đã nắm rất chắc kiến thức về tâm đối xứng!</div>
+          <button class="btn btn-primary" onclick="startQuiz()">
+            🔄 Chơi lại thử thách
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. DỮ LIỆU HÌNH HỌC SVG CHUẨN TỌA ĐỘ QUANH GỐC (0, 0)
+       Mọi hình có tâm đối xứng đều được tính toán chính xác tuyệt đối quanh (0,0)
+       ========================================================================= */
+    const SHAPES = {
+      square: {
+        id: 'square',
+        name: 'Hình vuông',
+        group: 'symmetric',
+        hasSymmetry: true,
+        color: '#3b82f6',
+        stroke: '#1d4ed8',
+        svgContent: `<rect x="-72" y="-72" width="144" height="144" rx="2" />`,
+        guides: `
+          <line x1="-72" y1="-72" x2="72" y2="72" />
+          <line x1="72" y1="-72" x2="-72" y2="72" />
+        `,
+        pointA: { x: -72, y: -72 },
+        explanation: 'Tâm đối xứng của hình vuông chính là giao điểm O của hai đường chéo.'
+      },
+      rectangle: {
+        id: 'rectangle',
+        name: 'Hình chữ nhật',
+        group: 'symmetric',
+        hasSymmetry: true,
+        color: '#0ea5e9',
+        stroke: '#0369a1',
+        svgContent: `<rect x="-105" y="-62" width="210" height="124" rx="2" />`,
+        guides: `
+          <line x1="-105" y1="-62" x2="105" y2="62" />
+          <line x1="105" y1="-62" x2="-105" y2="62" />
+        `,
+        pointA: { x: -105, y: -62 },
+        explanation: 'Tâm đối xứng của hình chữ nhật là giao điểm O của hai đường chéo.'
+      },
+      parallelogram: {
+        id: 'parallelogram',
+        name: 'Hình bình hành',
+        group: 'symmetric',
+        hasSymmetry: true,
+        color: '#8b5cf6',
+        stroke: '#6d28d9',
+        svgContent: `<polygon points="-68,-62 112,-62 68,62 -112,62" />`,
+        guides: `
+          <line x1="-68" y1="-62" x2="68" y2="62" />
+          <line x1="112" y1="-62" x2="-112" y2="62" />
+        `,
+        pointA: { x: -68, y: -62 },
+        explanation: 'Tâm đối xứng của hình bình hành là giao điểm O của hai đường chéo.'
+      },
+      rhombus: {
+        id: 'rhombus',
+        name: 'Hình thoi',
+        group: 'symmetric',
+        hasSymmetry: true,
+        color: '#10b981',
+        stroke: '#047857',
+        svgContent: `<polygon points="0,-90 112,0 0,90 -112,0" />`,
+        guides: `
+          <line x1="0" y1="-90" x2="0" y2="90" />
+          <line x1="-112" y1="0" x2="112" y2="0" />
+        `,
+        pointA: { x: 0, y: -90 },
+        explanation: 'Tâm đối xứng của hình thoi là giao điểm O của hai đường chéo vuông góc.'
+      },
+      hexagon: {
+        id: 'hexagon',
+        name: 'Lục giác đều',
+        group: 'symmetric',
+        hasSymmetry: true,
+        color: '#14b8a6',
+        stroke: '#0f766e',
+        svgContent: `<polygon points="88,0 44,76.2 -44,76.2 -88,0 -44,-76.2 44,-76.2" />`,
+        guides: `
+          <line x1="-88" y1="0" x2="88" y2="0" />
+          <line x1="-44" y1="-76.2" x2="44" y2="76.2" />
+          <line x1="44" y1="-76.2" x2="-44" y2="76.2" />
+        `,
+        pointA: { x: -44, y: -76.2 },
+        explanation: 'Tâm đối xứng của lục giác đều là giao điểm O của ba đường chéo chính.'
+      },
+      circle: {
+        id: 'circle',
+        name: 'Hình tròn',
+        group: 'symmetric',
+        hasSymmetry: true,
+        color: '#06b6d4',
+        stroke: '#0e7490',
+        svgContent: `<circle cx="0" cy="0" r="82" />`,
+        guides: `
+          <line x1="-82" y1="0" x2="82" y2="0" />
+          <line x1="0" y1="-82" x2="0" y2="82" />
+        `,
+        pointA: { x: 0, y: -82 },
+        explanation: 'Tâm đối xứng của hình tròn chính là tâm O của đường tròn đó.'
+      },
+
+      /* --- NHÓM HÌNH DỄ NHẦM (KHÔNG CÓ TÂM ĐỐI XỨNG) --- */
+      triangle: {
+        id: 'triangle',
+        name: 'Tam giác đều',
+        group: 'asymmetric',
+        hasSymmetry: false,
+        color: '#f97316',
+        stroke: '#c2410c',
+        svgContent: `<polygon points="0,-92 80,46 -80,46" />`,
+        guides: `
+          <line x1="0" y1="-92" x2="0" y2="46" />
+        `,
+        pointA: { x: 0, y: -92 },
+        explanation: 'Tam giác đều có trục đối xứng nhưng KHÔNG có tâm đối xứng vì khi xoay 180°, đỉnh nhọn bị chổng ngược xuống dưới!'
+      },
+      trapezoid: {
+        id: 'trapezoid',
+        name: 'Hình thang cân',
+        group: 'asymmetric',
+        hasSymmetry: false,
+        color: '#f59e0b',
+        stroke: '#b45309',
+        svgContent: `<polygon points="-55,-58 55,-58 105,58 -105,58" />`,
+        guides: `
+          <line x1="0" y1="-58" x2="0" y2="58" />
+        `,
+        pointA: { x: -55, y: -58 },
+        explanation: 'Hình thang cân có đáy nhỏ ở trên, đáy lớn ở dưới nên khi xoay 180° sẽ bị đảo ngược, không chồng khít.'
+      },
+      star5: {
+        id: 'star5',
+        name: 'Ngôi sao 5 cánh',
+        group: 'asymmetric',
+        hasSymmetry: false,
+        color: '#eab308',
+        stroke: '#a16207',
+        svgContent: `<polygon points="0,-92 22,-30 87,-28 36,12 54,74 0,38 -54,74 -36,12 -87,-28 -22,-30" />`,
+        guides: `
+          <line x1="0" y1="-92" x2="0" y2="74" />
+        `,
+        pointA: { x: 0, y: -92 },
+        explanation: 'Ngôi sao 5 cánh có số cánh lẻ nên khi xoay nửa vòng (180°), cánh trên cùng quay xuống dưới, không trùng cánh nào.'
+      },
+
+      /* --- NHÓM CHỮ CÁI & ĐỜI SỐNG --- */
+      letterN: {
+        id: 'letterN',
+        name: 'Chữ N',
+        group: 'letters',
+        hasSymmetry: true,
+        color: '#6366f1',
+        stroke: '#4338ca',
+        svgContent: `<polygon points="-58,78 -58,-78 -30,-78 30,30 30,-78 58,-78 58,78 30,78 -30,-30 -30,78" />`,
+        guides: `<line x1="-58" y1="-78" x2="58" y2="78" />`,
+        pointA: { x: -58, y: -78 },
+        explanation: 'Chữ N in hoa khi xoay ngược 180° vẫn giữ nguyên hình dáng ban đầu nên CÓ tâm đối xứng ở chính giữa.'
+      },
+      letterS: {
+        id: 'letterS',
+        name: 'Chữ S',
+        group: 'letters',
+        hasSymmetry: true,
+        color: '#ec4899',
+        stroke: '#be185d',
+        svgContent: `<polygon stroke-linejoin="round" points="52,-78 -52,-78 -52,13 24,13 24,50 -52,50 -52,78 52,78 52,-13 -24,-13 -24,-50 52,-50" />`,
+        guides: `<line x1="-52" y1="-78" x2="52" y2="78" />`,
+        pointA: { x: 52, y: -78 },
+        explanation: 'Chữ S in hoa có phần trên và phần dưới đối xứng nhau qua tâm O nên khi xoay 180° chồng khít hoàn toàn.'
+      },
+      letterH: {
+        id: 'letterH',
+        name: 'Chữ H',
+        group: 'letters',
+        hasSymmetry: true,
+        color: '#0284c7',
+        stroke: '#0369a1',
+        svgContent: `<polygon points="-58,-78 -30,-78 -30,-14 30,-14 30,-78 58,-78 58,78 30,78 30,14 -30,14 -30,78 -58,78" />`,
+        guides: `
+          <line x1="-58" y1="0" x2="58" y2="0" />
+          <line x1="0" y1="-78" x2="0" y2="78" />
+        `,
+        pointA: { x: -58, y: -78 },
+        explanation: 'Chữ H in hoa vừa có trục đối xứng vừa có tâm đối xứng nằm ngay chính giữa thanh ngang.'
+      },
+      letterA: {
+        id: 'letterA',
+        name: 'Chữ A',
+        group: 'letters',
+        hasSymmetry: false,
+        color: '#ef4444',
+        stroke: '#b91c1c',
+        svgContent: `<path fill-rule="evenodd" d="M 0 -82 L 66 78 L 36 78 L 22 40 L -22 40 L -36 78 L -66 78 Z M 0 -38 L -13 14 L 13 14 Z" />`,
+        guides: `<line x1="0" y1="-82" x2="0" y2="78" />`,
+        pointA: { x: 0, y: -82 },
+        explanation: 'Chữ A khi xoay 180° bị lộn ngược đỉnh nhọn xuống dưới, nên KHÔNG có tâm đối xứng.'
+      },
+      pinwheel: {
+        id: 'pinwheel',
+        name: 'Chong chóng 4 cánh',
+        group: 'letters',
+        hasSymmetry: true,
+        color: '#22c55e',
+        stroke: '#15803d',
+        svgContent: `
+          <path d="M 0 0 L 0 -88 L 46 -42 Z M 0 0 L 88 0 L 42 46 Z M 0 0 L 0 88 L -46 42 Z M 0 0 L -88 0 L -42 -46 Z" />
+        `,
+        guides: `
+          <line x1="-88" y1="0" x2="88" y2="0" />
+          <line x1="0" y1="-88" x2="0" y2="88" />
+        `,
+        pointA: { x: 0, y: -88 },
+        explanation: 'Chong chóng 4 cánh đều nhau khi xoay nửa vòng (180°) các cánh sẽ chồng khít lên nhau tại tâm O.'
+      },
+
+      /* --- HÌNH BỔ SUNG CHO TAB THỬ THÁCH --- */
+      letterZ: {
+        id: 'letterZ',
+        name: 'Chữ Z',
+        group: 'quizOnly',
+        hasSymmetry: true,
+        color: '#7c3aed',
+        stroke: '#5b21b6',
+        svgContent: `<polygon points="-56,-78 56,-78 56,-50 -20,50 56,50 56,78 -56,78 -56,50 20,-50 -56,-50" />`,
+        guides: '',
+        pointA: { x: -56, y: -78 },
+        explanation: 'Chữ Z in hoa khi xoay ngược 180° vẫn y hệt như cũ nên CÓ tâm đối xứng.'
+      },
+      heart: {
+        id: 'heart',
+        name: 'Hình trái tim',
+        group: 'quizOnly',
+        hasSymmetry: false,
+        color: '#f43f5e',
+        stroke: '#be123c',
+        svgContent: `<path d="M 0 76 C -12 64 -84 14 -84 -32 C -84 -70 -50 -86 -24 -72 C -10 -64 0 -48 0 -48 C 0 -48 10 -64 24 -72 C 50 -86 84 -70 84 -32 C 84 14 12 64 0 76 Z" />`,
+        guides: '',
+        pointA: { x: 0, y: 76 },
+        explanation: 'Hình trái tim khi xoay 180° bị lộn ngược mũi nhọn lên trên, nên KHÔNG có tâm đối xứng.'
+      }
+    };
+
+    /* =========================================================================
+       2. TRẠNG THÁI ỨNG DỤNG (TAB 1)
+       ========================================================================= */
+    let currentShapeId = 'square';
+    let currentAngle = 0;
+    let pinO = { x: 0, y: 0 };
+    let isDraggingPin = false;
+    let animFrameId = null;
+    let celebrated180 = false;
+
+    const exploreSvg = document.getElementById('exploreSvg');
+    const layerBase = document.getElementById('layerBase');
+    const layerGuides = document.getElementById('layerGuides');
+    const layerRotating = document.getElementById('layerRotating');
+    const layerAngleArc = document.getElementById('layerAngleArc');
+    const layerPointA = document.getElementById('layerPointA');
+    const layerPinO = document.getElementById('layerPinO');
+    const angleSlider = document.getElementById('angleSlider');
+    const angleBadge = document.getElementById('angleBadge');
+
+    /* Khởi tạo danh sách nút chọn hình */
+    function initShapeButtons() {
+      const containers = {
+        symmetric: document.getElementById('groupSymmetric'),
+        asymmetric: document.getElementById('groupAsymmetric'),
+        letters: document.getElementById('groupLetters')
+      };
+
+      Object.values(SHAPES).forEach(shape => {
+        if (!containers[shape.group]) return;
+        const btn = document.createElement('button');
+        btn.className = 'shape-btn';
+        btn.dataset.id = shape.id;
+        btn.innerHTML = `
+          <svg class="shape-mini-svg" viewBox="-120 -110 240 220">
+            <g fill="${shape.color}" fill-opacity="0.25" stroke="${shape.stroke}" stroke-width="14">
+              ${shape.svgContent}
+            </g>
+          </svg>
+          <span>${shape.name}</span>
+        `;
+        btn.onclick = () => selectShape(shape.id);
+        containers[shape.group].appendChild(btn);
+      });
+    }
+
+    /* Chọn hình mới */
+    function selectShape(id) {
+      stopAnimation();
+      currentShapeId = id;
+      currentAngle = 0;
+      celebrated180 = false;
+      pinO = { x: 0, y: 0 };
+      angleSlider.value = 0;
+
+      document.querySelectorAll('.shape-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.id === id);
+      });
+
+      document.getElementById('currentShapeName').textContent = SHAPES[id].name;
+      updateResetPinVisibility();
+      renderExploreStage();
+    }
+
+    /* Vẽ chiếc đinh ghim đỏ O */
+    function buildPinSVG(x, y, draggable) {
+      const ring = draggable
+        ? `<circle cx="${x}" cy="${y}" r="16" fill="rgba(239, 68, 68, 0.18)" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 3" />`
+        : '';
+      return `
+        ${ring}
+        <circle cx="${x}" cy="${y}" r="8" fill="#ef4444" stroke="#ffffff" stroke-width="2.5" />
+        <circle cx="${x - 2}" cy="${y - 2}" r="2.2" fill="#fecaca" />
+        <rect x="${x + 10}" y="${y - 22}" width="22" height="20" rx="6" fill="#0f172a" fill-opacity="0.82" />
+        <text x="${x + 21}" y="${y - 8}" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="system-ui">O</text>
+      `;
+    }
+
+    /* Vẽ cung góc quay quanh O */
+    function buildAngleArcSVG(cx, cy, deg) {
+      if (deg <= 1) return '';
+      const r = 34;
+      const startAngle = -Math.PI / 2;
+      const endAngle = startAngle + (deg * Math.PI) / 180;
+      const x1 = cx + r * Math.cos(startAngle);
+      const y1 = cy + r * Math.sin(startAngle);
+      const x2 = cx + r * Math.cos(endAngle);
+      const y2 = cy + r * Math.sin(endAngle);
+      const largeArc = deg > 180 ? 1 : 0;
+
+      if (deg >= 359) {
+        return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(37, 99, 235, 0.12)" stroke="#2563eb" stroke-width="2.5" />`;
+      }
+
+      return `
+        <path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z"
+              fill="rgba(37, 99, 235, 0.14)" stroke="none" />
+        <path d="M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}"
+              fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+      `;
+    }
+
+    /* Tính tọa độ điểm A sau khi xoay góc deg quanh (cx, cy) */
+    function rotatePoint(px, py, cx, cy, deg) {
+      const rad = (deg * Math.PI) / 180;
+      const dx = px - cx;
+      const dy = py - cy;
+      return {
+        x: cx + dx * Math.cos(rad) - dy * Math.sin(rad),
+        y: cy + dx * Math.sin(rad) + dy * Math.cos(rad)
+      };
+    }
+
+    /* Render toàn bộ sân khấu Tab 1 */
+    function renderExploreStage() {
+      const shape = SHAPES[currentShapeId];
+      const showGuides = document.getElementById('toggleGuides').checked;
+      const showPointA = document.getElementById('togglePointA').checked;
+      const canDragPin = document.getElementById('toggleDragPin').checked;
+
+      // 1. Hình gốc cố định (nét đứt)
+      layerBase.innerHTML = `
+        <g fill="${shape.color}" fill-opacity="0.10" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 5">
+          ${shape.svgContent}
+        </g>
+      `;
+
+      // 2. Đường chéo / gợi ý
+      layerGuides.innerHTML = showGuides
+        ? `<g stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 5">${shape.guides}</g>`
+        : '';
+
+      // 3. Hình xoay bán trong suốt
+      layerRotating.innerHTML = `
+        <g transform="rotate(${currentAngle}, ${pinO.x}, ${pinO.y})"
+           fill="${shape.color}" fill-opacity="0.72" stroke="${shape.stroke}" stroke-width="3">
+          ${shape.svgContent}
+        </g>
+      `;
+
+      // 4. Cung góc quay
+      layerAngleArc.innerHTML = buildAngleArcSVG(pinO.x, pinO.y, currentAngle);
+
+      // 5. Điểm đánh dấu A và A' (đối xứng qua O)
+      if (showPointA && shape.pointA) {
+        const p0 = shape.pointA;
+        const pRot = rotatePoint(p0.x, p0.y, pinO.x, pinO.y, currentAngle);
+        const pSym = rotatePoint(p0.x, p0.y, pinO.x, pinO.y, 180);
+
+        layerPointA.innerHTML = `
+          <!-- Đoạn nối A gốc -> O -> A' -->
+          <line x1="${p0.x}" y1="${p0.y}" x2="${pSym.x}" y2="${pSym.y}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4" />
+          <!-- Vị trí A' cố định (đích đến khi xoay 180°) -->
+          <circle cx="${pSym.x}" cy="${pSym.y}" r="7" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="3 2" />
+          <text x="${pSym.x + 11}" y="${pSym.y + 5}" fill="#b45309" font-size="13" font-weight="800" font-family="system-ui">A'</text>
+          <!-- Điểm A gắn trên hình xoay -->
+          <circle cx="${pRot.x}" cy="${pRot.y}" r="7.5" fill="#facc15" stroke="#854d0e" stroke-width="2.5" />
+          <text x="${pRot.x - 16}" y="${pRot.y - 9}" fill="#854d0e" font-size="14" font-weight="900" font-family="system-ui">A</text>
+        `;
+      } else {
+        layerPointA.innerHTML = '';
+      }
+
+      // 6. Đinh ghim O
+      layerPinO.innerHTML = buildPinSVG(pinO.x, pinO.y, canDragPin);
+      layerPinO.style.cursor = canDragPin ? 'grab' : 'default';
+
+      // Cập nhật nhãn số độ
+      const rounded = Math.round(currentAngle);
+      angleBadge.textContent = `${rounded}°`;
+      angleBadge.classList.toggle('at-180', rounded === 180);
+
+      // Cập nhật hộp kết luận
+      updateResultBox(rounded);
+    }
+
+    /* Cập nhật hộp kết luận trực quan */
+    function updateResultBox(roundedAngle) {
+      const shape = SHAPES[currentShapeId];
+      const box = document.getElementById('resultBox');
+      const title = document.getElementById('resultTitle');
+      const desc = document.getElementById('resultDesc');
+      const pinOffset = Math.hypot(pinO.x, pinO.y);
+
+      box.className = 'result-box';
+
+      if (roundedAngle !== 180) {
+        celebrated180 = false;
+        title.textContent = '💡 Hướng dẫn thí nghiệm';
+        desc.innerHTML = 'Hãy kéo thanh trượt hoặc bấm <strong>"Xoay nửa vòng (180°)"</strong> để kiểm tra xem hình có chồng khít lên khung nét đứt không nhé!';
+        return;
+      }
+
+      // Khi góc = 180°
+      if (pinOffset > 4) {
+        box.classList.add('warn');
+        title.textContent = '⚠️ Hình bị lệch rồi!';
+        desc.textContent = 'Em đang ghim đinh O chưa đúng tâm đối xứng. Hãy bấm "Đưa O về đúng tâm" rồi xoay lại thử nhé!';
+      } else if (shape.hasSymmetry) {
+        box.classList.add('success');
+        title.textContent = '✅ CHỒNG KHÍT HOÀN TOÀN! Hình này CÓ tâm đối xứng là điểm O.';
+        desc.textContent = shape.explanation;
+        if (!celebrated180) {
+          celebrated180 = true;
+          triggerSparkles();
+        }
+      } else {
+        box.classList.add('danger');
+        title.textContent = '❌ KHÔNG CHỒNG KHÍT! Hình này KHÔNG có tâm đối xứng.';
+        desc.textContent = shape.explanation;
+      }
+    }
+
+    /* Hiệu ứng pháo giấy / sao lấp lánh nhẹ */
+    function triggerSparkles() {
+      const container = document.getElementById('confettiLayer');
+      container.innerHTML = '';
+      const colors = ['#22c55e', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'];
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'sparkle';
+        const angle = (Math.PI * 2 * i) / 18;
+        const dist = 50 + Math.random() * 85;
+        dot.style.left = '50%';
+        dot.style.top = '50%';
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        dot.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        container.appendChild(dot);
+      }
+      setTimeout(() => { container.innerHTML = ''; }, 950);
+    }
+
+    /* =========================================================================
+       3. ĐIỀU KHIỂN XOAY, THANH TRƯỢT & KÉO THẢ ĐINH O
+       ========================================================================= */
+    function stopAnimation() {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+    }
+
+    function animateToAngle(targetAngle) {
+      stopAnimation();
+      const startAngle = currentAngle;
+      const diff = targetAngle - startAngle;
+      if (Math.abs(diff) < 0.5) {
+        currentAngle = targetAngle;
+        angleSlider.value = Math.round(targetAngle);
+        renderExploreStage();
+        return;
+      }
+
+      const duration = Math.min(1300, Math.max(450, Math.abs(diff) * 6.5));
+      const startTime = performance.now();
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        // Easing mượt (easeInOutCubic)
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        currentAngle = startAngle + diff * eased;
+        angleSlider.value = Math.round(currentAngle);
+        renderExploreStage();
+
+        if (t < 1) {
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          currentAngle = targetAngle;
+          angleSlider.value = targetAngle;
+          animFrameId = null;
+          renderExploreStage();
+        }
+      }
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    function resetRotation() {
+      animateToAngle(0);
+    }
+
+    /* Thanh trượt có hút nhẹ tại 180° */
+    angleSlider.addEventListener('input', (e) => {
+      stopAnimation();
+      let val = Number(e.target.value);
+      if (Math.abs(val - 180) <= 4) {
+        val = 180;
+        angleSlider.value = 180;
+      }
+      currentAngle = val;
+      renderExploreStage();
+    });
+
+    /* Các nút bật/tắt tùy chọn */
+    function syncToggleChipStyles() {
+      document.getElementById('chipGuides').classList.toggle('checked', document.getElementById('toggleGuides').checked);
+      document.getElementById('chipPointA').classList.toggle('checked', document.getElementById('togglePointA').checked);
+      const dragOn = document.getElementById('toggleDragPin').checked;
+      document.getElementById('chipDragPin').classList.toggle('checked', dragOn);
+      document.getElementById('dragHintBadge').classList.toggle('visible', dragOn && Math.hypot(pinO.x, pinO.y) < 4);
+    }
+
+    document.getElementById('toggleGuides').addEventListener('change', () => {
+      syncToggleChipStyles();
+      renderExploreStage();
+    });
+
+    document.getElementById('togglePointA').addEventListener('change', () => {
+      syncToggleChipStyles();
+      renderExploreStage();
+    });
+
+    document.getElementById('toggleDragPin').addEventListener('change', () => {
+      syncToggleChipStyles();
+      renderExploreStage();
+    });
+
+    function updateResetPinVisibility() {
+      const moved = Math.hypot(pinO.x, pinO.y) > 4;
+      document.getElementById('btnResetPin').classList.toggle('visible', moved);
+      syncToggleChipStyles();
+    }
+
+    function resetPinToCenter() {
+      pinO = { x: 0, y: 0 };
+      updateResetPinVisibility();
+      renderExploreStage();
+    }
+
+    /* Chuyển đổi tọa độ chuột/chạm sang tọa độ viewBox SVG */
+    function getSvgCoords(evt) {
+      const pt = exploreSvg.createSVGPoint();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      pt.x = clientX;
+      pt.y = clientY;
+      const svgP = pt.matrixTransform(exploreSvg.getScreenCTM().inverse());
+      return {
+        x: Math.max(-140, Math.min(140, svgP.x)),
+        y: Math.max(-105, Math.min(105, svgP.y))
+      };
+    }
+
+    function onPinPointerDown(evt) {
+      if (!document.getElementById('toggleDragPin').checked) return;
+      const p = getSvgCoords(evt);
+      if (Math.hypot(p.x - pinO.x, p.y - pinO.y) <= 28) {
+        isDraggingPin = true;
+        stopAnimation();
+        evt.preventDefault();
+      }
+    }
+
+    function onPinPointerMove(evt) {
+      if (!isDraggingPin) return;
+      evt.preventDefault();
+      const p = getSvgCoords(evt);
+      pinO = { x: Math.round(p.x), y: Math.round(p.y) };
+      updateResetPinVisibility();
+      renderExploreStage();
+    }
+
+    function onPinPointerUp() {
+      isDraggingPin = false;
+    }
+
+    exploreSvg.addEventListener('mousedown', onPinPointerDown);
+    window.addEventListener('mousemove', onPinPointerMove);
+    window.addEventListener('mouseup', onPinPointerUp);
+    exploreSvg.addEventListener('touchstart', onPinPointerDown, { passive: false });
+    window.addEventListener('touchmove', onPinPointerMove, { passive: false });
+    window.addEventListener('touchend', onPinPointerUp);
+
+    /* =========================================================================
+       4. TAB 2: THỬ THÁCH ĐOÁN NHANH (10 CÂU HỎI + HOẠT ẢNH KIỂM CHỨNG)
+       ========================================================================= */
+    const QUIZ_BANK = [
+      'parallelogram',
+      'triangle',
+      'letterS',
+      'trapezoid',
+      'letterA',
+      'letterZ',
+      'pinwheel',
+      'heart',
+      'star5',
+      'hexagon'
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnimId = null;
+    let quizAngle = 0;
+
+    function startQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quizActiveView').style.display = 'block';
+      document.getElementById('quizSummaryView').classList.remove('visible');
+      loadQuizQuestion();
+    }
+
+    function loadQuizQuestion() {
+      if (quizAnimId) cancelAnimationFrame(quizAnimId);
+      quizAngle = 0;
+      const shape = SHAPES[QUIZ_BANK[quizIndex]];
+
+      document.getElementById('quizProgressText').textContent = `Câu ${quizIndex + 1} / ${QUIZ_BANK.length}`;
+      document.getElementById('quizScorePill').textContent = `⭐ Điểm: ${quizScore}`;
+      document.getElementById('quizProgressBar').style.width = `${((quizIndex) / QUIZ_BANK.length) * 100}%`;
+      document.getElementById('quizQuestionTitle').textContent = `Đố em: "${shape.name}" có tâm đối xứng không?`;
+
+      document.getElementById('btnQuizYes').disabled = false;
+      document.getElementById('btnQuizNo').disabled = false;
+      document.getElementById('quizFeedback').classList.remove('visible');
+
+      renderQuizStage(shape, 0);
+    }
+
+    function renderQuizStage(shape, deg) {
+      document.getElementById('quizBase').innerHTML = `
+        <g fill="${shape.color}" fill-opacity="0.10" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 5">
+          ${shape.svgContent}
+        </g>
+      `;
+      document.getElementById('quizRotating').innerHTML = `
+        <g transform="rotate(${deg}, 0, 0)" fill="${shape.color}" fill-opacity="0.74" stroke="${shape.stroke}" stroke-width="3">
+          ${shape.svgContent}
+        </g>
+      `;
+      document.getElementById('quizPinO').innerHTML = buildPinSVG(0, 0, false);
+
+      const badge = document.getElementById('quizAngleBadge');
+      badge.textContent = `${Math.round(deg)}°`;
+      badge.classList.toggle('at-180', Math.round(deg) === 180);
+    }
+
+    function submitQuizAnswer(userSaysYes) {
+      document.getElementById('btnQuizYes').disabled = true;
+      document.getElementById('btnQuizNo').disabled = true;
+
+      const shape = SHAPES[QUIZ_BANK[quizIndex]];
+      const isCorrect = (userSaysYes === shape.hasSymmetry);
+      if (isCorrect) quizScore++;
+
+      // Chạy hoạt ảnh xoay 180° để kiểm chứng trực quan
+      const duration = 1000;
+      const startTime = performance.now();
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        quizAngle = 180 * eased;
+        renderQuizStage(shape, quizAngle);
+
+        if (t < 1) {
+          quizAnimId = requestAnimationFrame(step);
+        } else {
+          renderQuizStage(shape, 180);
+          showQuizFeedback(isCorrect, shape);
+        }
+      }
+      quizAnimId = requestAnimationFrame(step);
+    }
+
+    function showQuizFeedback(isCorrect, shape) {
+      document.getElementById('quizScorePill').textContent = `⭐ Điểm: ${quizScore}`;
+      const fb = document.getElementById('quizFeedback');
+      const title = document.getElementById('quizFeedbackTitle');
+      const desc = document.getElementById('quizFeedbackDesc');
+      const nextBtn = document.getElementById('btnQuizNext');
+
+      fb.className = 'quiz-feedback visible ' + (isCorrect ? 'result-box success' : 'result-box danger');
+      title.textContent = isCorrect ? '🎉 Chính xác!' : '😅 Chưa đúng rồi!';
+      desc.textContent = shape.explanation;
+      nextBtn.textContent = (quizIndex === QUIZ_BANK.length - 1) ? 'Xem kết quả 🏆' : 'Câu tiếp theo ➔';
+    }
+
+    function nextQuizQuestion() {
+      quizIndex++;
+      if (quizIndex >= QUIZ_BANK.length) {
+        showQuizSummary();
+      } else {
+        loadQuizQuestion();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quizProgressBar').style.width = '100%';
+      document.getElementById('quizActiveView').style.display = 'none';
+      const summary = document.getElementById('quizSummaryView');
+      summary.classList.add('visible');
+
+      document.getElementById('summaryScore').textContent = `${quizScore} / ${QUIZ_BANK.length} điểm`;
+
+      let emoji = '👍';
+      let msg = 'Khá lắm! Em hãy thử xoay lại các hình ở Tab 1 để nhớ thật chắc nhé!';
+      if (quizScore >= 9) {
+        emoji = '🏆';
+        msg = 'Quá xuất sắc! Em là bậc thầy về Tâm đối xứng rồi!';
+      } else if (quizScore >= 7) {
+        emoji = '🌟';
+        msg = 'Rất giỏi! Em đã hiểu rõ bản chất của tâm đối xứng!';
+      }
+      document.getElementById('summaryEmoji').textContent = emoji;
+      document.getElementById('summaryMsg').textContent = msg;
+    }
+
+    /* =========================================================================
+       5. CHUYỂN ĐỔI GIỮA 2 TAB
+       ========================================================================= */
+    function switchTab(tabName) {
+      const isExplore = tabName === 'explore';
+      document.getElementById('tabBtnExplore').classList.toggle('active', isExplore);
+      document.getElementById('tabBtnQuiz').classList.toggle('active', !isExplore);
+      document.getElementById('panelExplore').classList.toggle('active', isExplore);
+      document.getElementById('panelQuiz').classList.toggle('active', !isExplore);
+
+      if (!isExplore && quizIndex === 0 && quizScore === 0) {
+        startQuiz();
+      }
+    }
+
+    /* KHỞI CHẠY LẦN ĐẦU */
+    initShapeButtons();
+    syncToggleChipStyles();
+    selectShape('square');
+  </script>
+</body>
+</html>
